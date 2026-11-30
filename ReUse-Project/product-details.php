@@ -29,7 +29,6 @@ $stmt = $pdo->prepare(
 $stmt->execute([$id]);
 $product = $stmt->fetch();
 
-// لو المنتج مش موجود
 if (!$product) {
     http_response_code(404);
     die('المنتج غير موجود');

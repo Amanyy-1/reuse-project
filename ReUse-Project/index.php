@@ -34,7 +34,7 @@ if ($category_id > 0) {
 }
 $whereSql = implode(' AND ', $where);
 
-// عدد المنتجات الكلي (عشان نحسب عدد الصفحات)
+// عدد المنتجات الكلي
 $countStmt = $pdo->prepare("SELECT COUNT(*) FROM products p WHERE $whereSql");
 $countStmt->execute($params);
 $total = (int)$countStmt->fetchColumn();
@@ -51,7 +51,7 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $products = $stmt->fetchAll();
 
-// دالة صغيرة لبناء رابط الصفحات مع الحفاظ على البحث والفلتر
+// دالة لبناء رابط الصفحات مع الحفاظ على البحث والفلتر
 function pageUrl($page, $search, $category_id)
 {
     return '?' . http_build_query([
